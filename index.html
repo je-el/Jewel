@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jewel Maldonado — CS &amp; Cybersecurity</title>
+<meta name="description" content="Jewel Maldonado — Computer Science &amp; Computer Engineering student and semiconductor production specialist. Portfolio of projects, service, and code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F0E9;
+    --paper-dim:#EBE7DD;
+    --ink:#2B2531;
+    --ink-soft:#5B5361;
+    --rose:#C98B93;
+    --sage:#8FA38B;
+    --lavender:#A79BC9;
+    --wafer:#7C8FA6;
+    --wafer-light:#C7D1DB;
+    --paper-translucent: rgba(243,240,233,0.82);
+    --line: rgba(43,37,49,0.12);
+    --shadow: 0 20px 40px -20px rgba(43,37,49,0.25);
+    --radius: 14px;
+    --maxw: 1120px;
+  }
+
+  [data-theme="dark"]{
+    --paper:#1D1922;
+    --paper-dim:#28222E;
+    --ink:#EFEAE3;
+    --ink-soft:#B3AABC;
+    --rose:#DA9CA4;
+    --sage:#9CB498;
+    --lavender:#BBAEDD;
+    --wafer:#95AAC1;
+    --wafer-light:#3A4453;
+    --paper-translucent: rgba(29,25,34,0.82);
+    --line: rgba(239,234,227,0.12);
+    --shadow: 0 20px 40px -20px rgba(0,0,0,0.55);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body, header.nav, .stat, .proj-card, .lead-card, .chip, .tag, .exploring-block, .filter-btn, .btn, .layer-rail .seg, .t-item::before{
+    transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    line-height:1.1;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  a{color:inherit;}
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  section{
+    padding:120px 0;
+    position:relative;
+  }
+
+  :focus-visible{
+    outline:2px solid var(--wafer);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:var(--paper-translucent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:16px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav-mark{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:600;
+    font-size:0.9rem;
+    letter-spacing:0.04em;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .nav-mark .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--rose);
+    box-shadow:0 0 0 3px rgba(201,139,147,0.25);
+  }
+  nav.links{
+    display:flex;
+    gap:28px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.04em;
+  }
+  nav.links a{
+    text-decoration:none;
+    color:var(--ink-soft);
+    position:relative;
+    padding-bottom:4px;
+    transition:color .2s ease;
+  }
+  nav.links a:hover, nav.links a.active{color:var(--ink);}
+  nav.links a.active::after{
+    content:'';
+    position:absolute; left:0; right:0; bottom:0;
+    height:2px; background:var(--rose); border-radius:2px;
+  }
+  .nav-toggle{display:none;}
+
+  .theme-toggle{
+    width:38px; height:38px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--paper-dim);
+    color:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    margin-left:20px;
+    flex-shrink:0;
+  }
+  .theme-toggle:hover{border-color:var(--wafer);}
+  .theme-toggle svg{width:17px; height:17px;}
+  .theme-toggle .icon-moon{display:none;}
+  [data-theme="dark"] .theme-toggle .icon-sun{display:none;}
+  [data-theme="dark"] .theme-toggle .icon-moon{display:block;}
+
+  /* progress rail (mobile top bar) */
+  .progress-bar{
+    position:fixed; top:0; left:0; height:3px;
+    background:linear-gradient(90deg, var(--sage), var(--wafer), var(--rose));
+    z-index:200; width:0%;
+    transition:width .1s linear;
+  }
+
+  /* ---------- LAYER RAIL (desktop, signature element) ---------- */
+  .layer-rail{
+    position:fixed;
+    left:32px; top:50%;
+    transform:translateY(-50%);
+    z-index:50;
+    display:flex; flex-direction:column-reverse;
+    gap:3px;
+    width:5px;
+  }
+  .layer-rail .seg{
+    width:5px; height:34px; border-radius:3px;
+    background:var(--paper-dim);
+    border:1px solid var(--line);
+    transition:background .4s ease, box-shadow .4s ease;
+  }
+  .layer-rail .seg.filled{
+    background:var(--wafer);
+    box-shadow:0 0 8px rgba(124,143,166,0.5);
+  }
+  @media (max-width:980px){ .layer-rail{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-top:140px;
+    padding-bottom:80px;
+  }
+  .hero-kicker{
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .hero-kicker .bar{width:34px;height:2px;background:var(--rose);}
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 5rem);
+    max-width:14ch;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--rose);
+  }
+  .role-line{
+    font-family:'JetBrains Mono', monospace;
+    font-size:clamp(0.95rem,1.6vw,1.15rem);
+    color:var(--wafer);
+    margin-top:22px;
+    min-height:1.6em;
+  }
+  .role-line .cursor{
+    display:inline-block; width:2px; height:1em;
+    background:var(--wafer); margin-left:2px;
+    animation:blink 1s steps(1) infinite;
+    vertical-align:-0.15em;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  .hero p.lede{
+    max-width:56ch;
+    margin-top:28px;
+    font-size:1.08rem;
+    color:var(--ink-soft);
+  }
+  .hero-cta{
+    display:flex; gap:16px; margin-top:40px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.82rem;
+    letter-spacing:0.03em;
+    padding:14px 24px;
+    border-radius:999px;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    border:1px solid var(--ink);
+  }
+  .btn-primary{
+    background:var(--ink); color:var(--paper);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:var(--shadow);}
+  .btn-ghost{
+    background:transparent; color:var(--ink);
+    border:1px solid var(--line);
+  }
+  .btn-ghost:hover{border-color:var(--ink); transform:translateY(-2px);}
+
+  /* wafer chip visual */
+  .wafer-chip{
+    position:absolute;
+    right:32px; top:50%; transform:translateY(-50%);
+    width:180px; height:220px;
+    display:none;
+  }
+  @media (min-width:1080px){ .wafer-chip{display:block;} }
+  .wafer-chip .layer{
+    height:26px; border-radius:6px; margin-bottom:6px;
+    border:1px solid var(--line);
+  }
+  .wafer-chip .layer:nth-child(1){background:var(--sage);}
+  .wafer-chip .layer:nth-child(2){background:var(--wafer-light);}
+  .wafer-chip .layer:nth-child(3){background:var(--lavender);}
+  .wafer-chip .layer:nth-child(4){background:var(--wafer);}
+  .wafer-chip .layer:nth-child(5){background:var(--rose);}
+  .wafer-chip .sweep{
+    position:absolute; top:0; left:0; right:0; height:100%;
+    background:linear-gradient(180deg, transparent, rgba(255,255,255,0.55), transparent);
+    transform:translateY(-100%);
+    animation:polish 5s ease-in-out infinite;
+    border-radius:6px;
+  }
+  @keyframes polish{
+    0%,20%{transform:translateY(-110%);}
+    50%,60%{transform:translateY(110%);}
+    100%{transform:translateY(110%);}
+  }
+
+  /* ---------- SECTION HEADS ---------- */
+  .section-head{
+    margin-bottom:56px;
+    max-width:60ch;
+  }
+  .section-head h2{
+    font-size:clamp(1.9rem,3.4vw,2.6rem);
+    margin-top:10px;
+  }
+  .section-head p{color:var(--ink-soft); margin-top:14px;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap:64px;
+    align-items:start;
+  }
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{margin:0 0 18px 0; color:var(--ink-soft);}
+  .about-grid p strong{color:var(--ink); font-weight:600;}
+  .stat-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:18px;
+  }
+  .stat{
+    background:var(--paper-dim);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 20px;
+  }
+  .stat .num{
+    font-family:'Fraunces', serif;
+    font-size:2.1rem;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .stat .num .accent{color:var(--rose);}
+  .stat .label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:6px;
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{
+    border-left:2px solid var(--line);
+    margin-left:6px;
+    padding-left:0;
+  }
+  .t-item{
+    position:relative;
+    padding:0 0 52px 42px;
+    opacity:0; transform:translateY(18px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .t-item.in-view{opacity:1; transform:translateY(0);}
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{
+    content:'';
+    position:absolute; left:-7px; top:4px;
+    width:12px; height:12px; border-radius:50%;
+    background:var(--paper);
+    border:2px solid var(--wafer);
+  }
+  .t-item.current::before{
+    background:var(--rose); border-color:var(--rose);
+    box-shadow:0 0 0 5px rgba(201,139,147,0.2);
+  }
+  .t-date{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.76rem;
+    color:var(--wafer);
+    letter-spacing:0.04em;
+  }
+  .t-item h3{
+    font-size:1.3rem;
+    margin-top:6px;
+  }
+  .t-org{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.82rem;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+  .t-item p.desc{
+    margin-top:12px; color:var(--ink-soft); max-width:60ch;
+  }
+  .t-tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+  .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.03em;
+    padding:5px 10px;
+    border-radius:999px;
+    background:var(--paper-dim);
+    border:1px solid var(--line);
+    color:var(--ink-soft);
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .filter-row{
+    display:flex; gap:10px; flex-wrap:wrap; margin-bottom:36px;
+  }
+  .filter-btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.76rem;
+    padding:9px 16px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .filter-btn:hover{border-color:var(--ink); color:var(--ink);}
+  .filter-btn.active{
+    background:var(--ink); color:var(--paper); border-color:var(--ink);
+  }
+  .proj-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:24px;
+  }
+  @media (max-width:760px){ .proj-grid{grid-template-columns:1fr;} }
+  .proj-card{
+    background:var(--paper-dim);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    display:flex; flex-direction:column;
+  }
+  .proj-card:hover{
+    transform:translateY(-4px);
+    box-shadow:var(--shadow);
+    border-color:var(--wafer);
+  }
+  .proj-card .p-eyebrow{display:flex; justify-content:space-between; align-items:center;}
+  .proj-card h3{font-size:1.35rem; margin-top:14px;}
+  .proj-card p{color:var(--ink-soft); margin-top:12px; flex-grow:1;}
+  .proj-card .t-tags{margin-top:18px;}
+  .proj-card .p-link{
+    margin-top:18px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    text-decoration:none;
+    color:var(--ink);
+    display:inline-flex; align-items:center; gap:6px;
+    border-bottom:1px solid var(--ink);
+    width:fit-content;
+    padding-bottom:2px;
+  }
+  .proj-card.hidden{display:none;}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:40px 56px;
+  }
+  @media (max-width:760px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-group h3{
+    font-size:1.05rem;
+    font-family:'JetBrains Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    font-weight:600;
+    color:var(--wafer);
+    margin-bottom:16px;
+  }
+  .chip-row{display:flex; flex-wrap:wrap; gap:9px;}
+  .chip{
+    padding:8px 14px;
+    border-radius:8px;
+    background:var(--paper-dim);
+    border:1px solid var(--line);
+    font-size:0.86rem;
+  }
+  .exploring-block{
+    margin-top:56px;
+    padding-top:40px;
+    border-top:1px dashed var(--line);
+  }
+  .exploring-block h3{
+    font-size:1.05rem;
+    font-family:'JetBrains Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    font-weight:600;
+    color:var(--lavender);
+    margin-bottom:10px;
+  }
+  .exploring-block p{
+    color:var(--ink-soft);
+    max-width:62ch;
+    margin:0 0 16px 0;
+    font-size:0.95rem;
+  }
+  .chip-exploring{
+    padding:8px 14px;
+    border-radius:8px;
+    background:transparent;
+    border:1px dashed var(--lavender);
+    color:var(--ink-soft);
+    font-size:0.86rem;
+  }
+
+  /* ---------- LEADERSHIP ---------- */
+  .lead-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+  }
+  @media (max-width:760px){ .lead-grid{grid-template-columns:1fr;} }
+  .lead-card{
+    padding:22px 24px;
+    border-left:3px solid var(--sage);
+    background:var(--paper-dim);
+    border-radius:0 var(--radius) var(--radius) 0;
+  }
+  .lead-card h4{font-size:1.05rem;}
+  .lead-card .org{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.76rem;
+    color:var(--ink-soft);
+    margin-top:6px;
+  }
+  .lead-card.cert{border-left-color:var(--lavender);}
+
+  /* ---------- CONTACT ---------- */
+  .contact-wrap{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto;
+  }
+  .contact-wrap h2{font-size:clamp(2rem,4vw,3rem);}
+  .contact-wrap p{color:var(--ink-soft); margin-top:16px;}
+  .contact-links{
+    display:flex; justify-content:center; gap:16px;
+    margin-top:40px; flex-wrap:wrap;
+  }
+
+  footer{
+    padding:36px 0;
+    text-align:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.74rem;
+    color:var(--ink-soft);
+    border-top:1px solid var(--line);
+  }
+
+  @media (max-width:640px){
+    section{padding:80px 0;}
+    .wrap{padding:0 20px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="layer-rail" id="layerRail" aria-hidden="true">
+  <div class="seg" data-section="hero"></div>
+  <div class="seg" data-section="about"></div>
+  <div class="seg" data-section="journey"></div>
+  <div class="seg" data-section="projects"></div>
+  <div class="seg" data-section="skills"></div>
+  <div class="seg" data-section="leadership"></div>
+  <div class="seg" data-section="contact"></div>
+</div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark"><span class="dot"></span> JEWEL MALDONADO</div>
+    <div style="display:flex; align-items:center;">
+    <nav class="links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#journey">Journey</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"></circle>
+        <line x1="12" y1="2" x2="12" y2="4"></line>
+        <line x1="12" y1="20" x2="12" y2="22"></line>
+        <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+        <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+        <line x1="2" y1="12" x2="4" y2="12"></line>
+        <line x1="20" y1="12" x2="22" y2="12"></line>
+        <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+        <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="wrap" style="position:relative;">
+    <div class="hero-kicker"><span class="bar"></span><span class="eyebrow">Colorado Springs, CO</span></div>
+    <h1>Building things that hold up under <em>pressure</em>.</h1>
+    <div class="role-line" id="roleLine"></div>
+    <p class="lede">I'm a Computer Science &amp; Cybersecurity student at the University of Alaska Fairbanks who's spent equal time in cleanrooms, code editors, and classrooms &mdash; polishing silicon wafers by day, and building the kind of software and systems knowledge that comes from actually needing it to work.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#projects">See the work</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      <a class="btn btn-ghost" href="Jewel_Maldonado_Resume.pdf" download>Download resume &darr;</a>
+    </div>
+    <div class="wafer-chip" aria-hidden="true">
+      <div class="layer"></div>
+      <div class="layer"></div>
+      <div class="layer"></div>
+      <div class="layer"></div>
+      <div class="layer"></div>
+      <div class="sweep"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <div class="section-head">
+          <span class="eyebrow">01 / About</span>
+          <h2>Every layer here is load-bearing.</h2>
+        </div>
+        <p>I work the <strong>chemical mechanical planarization (CMP) line at Microchip Technology</strong> in Colorado Springs &mdash; the process that polishes silicon wafers flat enough for the next layer of circuitry to land correctly. It's precise, unglamorous, and it taught me more about tolerance and repeatability than any lecture has.</p>
+        <p>That instinct for getting the fundamentals exactly right shows up everywhere else I work: in the <strong>network security and systems coursework</strong> behind my A.A.S. in IT Specialist &ndash; Cybersecurity, in the <strong>embedded vehicle software</strong> I shipped as an intern at Ford, and in the years I spent helping <strong>75+ veteran and active-duty students</strong> at UAF untangle their VA benefits paperwork.</p>
+        <p>I'm bilingual in English and Spanish, I build small tools because I like understanding how things work underneath, and right now I'm looking for a remote-friendly team where careful, well-documented work actually matters.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><div class="num"><span class="accent">2</span></div><div class="label">Associate degrees, completed</div></div>
+        <div class="stat"><div class="num"><span class="accent">4</span></div><div class="label">Personal projects shipped</div></div>
+        <div class="stat"><div class="num">2<span class="accent">.</span></div><div class="label">Languages spoken fluently</div></div>
+        <div class="stat"><div class="num"><span class="accent">4</span></div><div class="label">Leadership roles held</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY / TIMELINE -->
+<section id="journey">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">02 / Journey</span>
+      <h2>How the stack was built.</h2>
+      <p>Every deposition process lays material down one layer at a time &mdash; each one depending on the one underneath. My career reads the same way.</p>
+    </div>
+    <div class="timeline" id="timeline">
+
+      <div class="t-item">
+        <div class="t-date">JAN 2021 &mdash; JUL 2022</div>
+        <h3>A.A., Computer Science</h3>
+        <div class="t-org">Borough of Manhattan Community College (CUNY) &middot; New York, NY</div>
+        <p class="desc">Built foundations in programming, systems, and information technology &mdash; the start of a path toward a Computer Science &amp; Computer Engineering double major.</p>
+        <div class="t-tags"><span class="tag">Foundations</span><span class="tag">CS I &amp; II</span></div>
+      </div>
+
+      <div class="t-item">
+        <div class="t-date">AUG 2022 &mdash; AUG 2024</div>
+        <h3>Student Assistant</h3>
+        <div class="t-org">UAF Department of Military &amp; Veteran Services &middot; Fairbanks, AK</div>
+        <p class="desc">Supported VA and GI Bill benefit navigation for 75+ active-duty and veteran students, managed confidential documentation, and mentored incoming students.</p>
+        <div class="t-tags"><span class="tag">FERPA</span><span class="tag">Records</span><span class="tag">Mentoring</span></div>
+      </div>
+
+      <div class="t-item">
+        <div class="t-date">MAY 2023 &mdash; AUG 2023</div>
+        <h3>R&amp;D Platform Architecture Software Intern</h3>
+        <div class="t-org">Ford Motor Company &middot; Remote</div>
+        <p class="desc">Developed and maintained vehicle control service APIs, applied AUTOSAR design principles for embedded systems, and worked across CAN, LIN, and Ethernet communication layers using Jira and full SDLC practices.</p>
+        <div class="t-tags"><span class="tag">AUTOSAR</span><span class="tag">Embedded</span><span class="tag">APIs</span></div>
+      </div>
+
+      <div class="t-item">
+        <div class="t-date">MAR 2025 &mdash; JUN 2026</div>
+        <h3>Part-Time Test Proctor</h3>
+        <div class="t-org">Pikes Peak State College &middot; Colorado Springs, CO</div>
+        <p class="desc">Oversaw secure, FERPA-compliant testing environments across Accuplacer, Pearson VUE, and CLEP, maintaining 100% data accuracy in candidate records.</p>
+        <div class="t-tags"><span class="tag">Compliance</span><span class="tag">Security</span></div>
+      </div>
+
+      <div class="t-item">
+        <div class="t-date">MAR 2026 &mdash; JUN 2026</div>
+        <h3>Help Desk Support Agent</h3>
+        <div class="t-org">NRTC &middot; Remote</div>
+        <p class="desc">Provided frontline phone support for internet, phone, and email issues, diagnosing connectivity and account problems and documenting every interaction to SLA standards.</p>
+        <div class="t-tags"><span class="tag">IT Support</span><span class="tag">Troubleshooting</span></div>
+      </div>
+
+      <div class="t-item current">
+        <div class="t-date">JUN 2026 &mdash; PRESENT</div>
+        <h3>Production Specialist &mdash; Chemical Mechanical Planarization</h3>
+        <div class="t-org">Microchip Technology &middot; Colorado Springs, CO</div>
+        <p class="desc">Operate and maintain CMP equipment in a semiconductor fab cleanroom, holding tight process tolerances that downstream lithography and circuitry depend on.</p>
+        <div class="t-tags"><span class="tag">Semiconductor Fab</span><span class="tag">Process Control</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">03 / Projects</span>
+      <h2>Things I built to understand them.</h2>
+      <p>A mix of mobile, systems-level, and web projects &mdash; mostly built because I wanted to know exactly how the thing underneath actually worked.</p>
+    </div>
+    <div class="filter-row" id="filterRow">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="mobile">Mobile</button>
+      <button class="filter-btn" data-filter="systems">Systems</button>
+      <button class="filter-btn" data-filter="ai">AI / NLP</button>
+      <button class="filter-btn" data-filter="web">Web</button>
+    </div>
+    <div class="proj-grid" id="projGrid"></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">04 / Skills</span>
+      <h2>The toolkit, layer by layer.</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <div class="chip-row">
+          <span class="chip">Python</span><span class="chip">C</span><span class="chip">C++</span>
+          <span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">Bash</span>
+          <span class="chip">VHDL</span><span class="chip">Verilog</span><span class="chip">x86 / ARM64 ASM</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Security &amp; Networking</h3>
+        <div class="chip-row">
+          <span class="chip">Network Security</span><span class="chip">TCP/IP</span>
+          <span class="chip">VPNs &amp; Firewalls</span><span class="chip">Secure Protocols</span>
+          <span class="chip">FERPA Compliance</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Tools &amp; Frameworks</h3>
+        <div class="chip-row">
+          <span class="chip">React.js</span><span class="chip">Git</span><span class="chip">Jira</span>
+          <span class="chip">IBM Watson</span><span class="chip">JSON / YAML</span>
+          <span class="chip">AUTOSAR</span><span class="chip">Agile / Scrum</span><span class="chip">SDLC</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Beyond the Code</h3>
+        <div class="chip-row">
+          <span class="chip">Bilingual EN / ES</span><span class="chip">Technical Documentation</span>
+          <span class="chip">Mentoring</span><span class="chip">Crisis Referral</span>
+          <span class="chip">Troubleshooting</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exploring-block">
+      <h3>Currently Exploring</h3>
+      <p>Standing at the intersection of my two degrees &mdash; Computer Science and Computer Engineering &mdash; with a fab floor underneath me. I'm digging into process engineering and ML/AI right now, looking for where predictive modeling can actually improve a semiconductor process line, and where a bachelor's in CS/CE plus a master's down the road could take that further.</p>
+      <div class="chip-row">
+        <span class="chip-exploring">Process Engineering</span>
+        <span class="chip-exploring">Machine Learning</span>
+        <span class="chip-exploring">Applied AI</span>
+        <span class="chip-exploring">Predictive Process Control</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">05 / Leadership, Education &amp; Certifications</span>
+      <h2>Showing up for the people around me.</h2>
+    </div>
+    <div class="lead-grid">
+      <div class="lead-card">
+        <h4>Vice President</h4>
+        <div class="org">Society of Women Engineers &middot; UAF Chapter</div>
+      </div>
+      <div class="lead-card">
+        <h4>Treasurer</h4>
+        <div class="org">Student Veterans of America &middot; UAF Chapter</div>
+      </div>
+      <div class="lead-card">
+        <h4>Vice President</h4>
+        <div class="org">Women in Cybersecurity &middot; BMCC Chapter</div>
+      </div>
+      <div class="lead-card">
+        <h4>Software Team Member</h4>
+        <div class="org">Space Systems Engineering Lab &middot; UAF</div>
+      </div>
+      <div class="lead-card cert">
+        <h4>A.A.S., IT Specialist &ndash; Cybersecurity</h4>
+        <div class="org">University of Alaska Fairbanks &middot; Completed</div>
+      </div>
+      <div class="lead-card cert">
+        <h4>A.A., General Program</h4>
+        <div class="org">University of Alaska Fairbanks &middot; Completed</div>
+      </div>
+      <div class="lead-card cert">
+        <h4>B.S., Computer Science &amp; Computer Engineering</h4>
+        <div class="org">Double major &middot; UAF &middot; In progress</div>
+      </div>
+      <div class="lead-card cert">
+        <h4>B.A.S., Computer Information Technology</h4>
+        <div class="org">Cyber &amp; Homeland Security focus &middot; UAF &middot; In progress</div>
+      </div>
+      <div class="lead-card cert">
+        <h4>CompTIA Security+</h4>
+        <div class="org">In progress</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap contact-wrap">
+    <span class="eyebrow">06 / Contact</span>
+    <h2 style="margin-top:14px;">Let's build the next layer together.</h2>
+    <p>Open to remote IT, cybersecurity, and software roles &mdash; and always happy to talk shop about fabs, firmware, or veteran support work.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:jewelnmaldo@gmail.com">Email me</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/jewel-maldonado" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/je-el" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="Jewel_Maldonado_Resume.pdf" download>Resume (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Designed &amp; built by Jewel Maldonado &middot; Colorado Springs, CO &middot; © <span id="year"></span></div>
+</footer>
+
+<script>
+// ---------- Data-driven projects ----------
+const PROJECTS = [
+  {
+    title: "ArtilCalc",
+    tags: ["mobile"],
+    tagLabels: ["SwiftUI", "iOS", "C/C++"],
+    desc: "A precision artillery firing-data calculator built for offline field use, with parallel SwiftUI and C/C++ implementations emphasizing accuracy and real-time computation.",
+    link: "https://apps.apple.com/us/app/artcalc/id6743326190",
+    linkLabel: "View on the App Store &rarr;"
+  },
+  {
+    title: "Chip-8 Emulator",
+    tags: ["systems"],
+    tagLabels: ["C++", "Emulation", "Systems"],
+    desc: "A from-scratch Chip-8 emulator handling low-level memory management and opcode execution &mdash; built to understand how a CPU actually interprets instructions.",
+    link: "https://github.com/je-el/chip8emulator-301project"
+  },
+  {
+    title: "Academic Chatbot",
+    tags: ["ai","web"],
+    tagLabels: ["IBM Watson", "React.js", "NLP"],
+    desc: "A student-services chatbot built with a small team using IBM Watson Assistant for natural language understanding and a React front end for the conversation flow.",
+    link: null
+  },
+  {
+    title: "Personal Website &amp; Calculator",
+    tags: ["web"],
+    tagLabels: ["HTML", "CSS", "JavaScript"],
+    desc: "A responsive portfolio site and a web-based calculator, the latter taught live during BMCC's Hour of Code to introduce students to applied programming.",
+    link: "https://github.com/je-el/My-First-Calculator"
+  }
+];
+
+const grid = document.getElementById('projGrid');
+function renderProjects(filter){
+  grid.innerHTML = PROJECTS.map(p => {
+    const show = filter === 'all' || p.tags.includes(filter);
+    return `<div class="proj-card ${show ? '' : 'hidden'}" data-tags="${p.tags.join(',')}">
+      <div class="p-eyebrow"><span class="eyebrow">Project</span></div>
+      <h3>${p.title}</h3>
+      <p>${p.desc}</p>
+      <div class="t-tags">${p.tagLabels.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      ${p.link ? `<a class="p-link" href="${p.link}" target="_blank" rel="noopener">${p.linkLabel || 'View on GitHub &rarr;'}</a>` : ''}
+    </div>`;
+  }).join('');
+}
+renderProjects('all');
+
+document.getElementById('filterRow').addEventListener('click', (e) => {
+  const btn = e.target.closest('.filter-btn');
+  if(!btn) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProjects(btn.dataset.filter);
+});
+
+// ---------- Rotating role line ----------
+const roles = ["Production Specialist, CMP", "Cybersecurity Student", "Computer Engineer in Training", "Full-Stack Builder"];
+const roleEl = document.getElementById('roleLine');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if(reduceMotion){
+  roleEl.textContent = roles.join(" · ");
+} else {
+  let roleIdx = 0, charIdx = 0, deleting = false;
+  function typeLoop(){
+    const current = roles[roleIdx];
+    charIdx += deleting ? -1 : 1;
+    roleEl.innerHTML = current.slice(0, charIdx) + '<span class="cursor"></span>';
+    let delay = deleting ? 35 : 65;
+    if(!deleting && charIdx === current.length){ delay = 1400; deleting = true; }
+    else if(deleting && charIdx === 0){ deleting = false; roleIdx = (roleIdx + 1) % roles.length; delay = 300; }
+    setTimeout(typeLoop, delay);
+  }
+  typeLoop();
+}
+
+// ---------- Scroll progress + layer rail ----------
+const sectionIds = ["hero","about","journey","projects","skills","leadership","contact"];
+const sections = sectionIds.map(id => document.getElementById(id));
+const rail = document.getElementById('layerRail');
+const railSegs = rail ? Array.from(rail.querySelectorAll('.seg')) : [];
+const navLinks = Array.from(document.querySelectorAll('#navLinks a'));
+const progressBar = document.getElementById('progressBar');
+
+function onScroll(){
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  progressBar.style.width = pct + '%';
+
+  let activeIdx = 0;
+  sections.forEach((sec, i) => {
+    if(sec && sec.getBoundingClientRect().top < window.innerHeight * 0.5){
+      activeIdx = i;
+    }
+  });
+
+  railSegs.forEach((seg, i) => seg.classList.toggle('filled', i <= activeIdx));
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href').replace('#','');
+    link.classList.toggle('active', href === sectionIds[activeIdx]);
+  });
+}
+window.addEventListener('scroll', onScroll, { passive:true });
+onScroll();
+
+// ---------- Timeline reveal on scroll ----------
+const items = document.querySelectorAll('.t-item');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('in-view');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+items.forEach(item => io.observe(item));
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// ---------- Dark mode ----------
+const themeToggle = document.getElementById('themeToggle');
+const root = document.documentElement;
+
+function applyTheme(theme){
+  root.setAttribute('data-theme', theme);
+  themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+}
+
+let savedTheme = null;
+try { savedTheme = localStorage.getItem('jm-theme'); } catch(e){ /* storage unavailable */ }
+
+const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+applyTheme(savedTheme || (systemPrefersDark ? 'dark' : 'light'));
+
+themeToggle.addEventListener('click', () => {
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('jm-theme', next); } catch(e){ /* storage unavailable */ }
+});
+
+</script>
+</body>
+</html>
